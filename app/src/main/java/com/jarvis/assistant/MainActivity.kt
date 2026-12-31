@@ -66,7 +66,7 @@ class MainActivity : Activity() {
     private fun buildScreen() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(18), dp(22), dp(18))
+            setPadding(dp(20), dp(14), dp(20), dp(12))
             setBackgroundColor(bg)
         }
 
@@ -77,139 +77,219 @@ class MainActivity : Activity() {
         val brand = TextView(this).apply {
             text = "J A R V I S"
             textSize = 21f
-            letterSpacing = 0.16f
+            letterSpacing = 0.18f
             setTextColor(Color.WHITE)
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         }
         top.addView(brand, LinearLayout.LayoutParams(0, dp(48), 1f))
-        apiButton = TextView(this).apply {
-            text = "⚙  SETTINGS"
-            textSize = 11f
-            letterSpacing = 0.08f
+        val topStatus = TextView(this).apply {
+            text = "● ONLINE"
+            textSize = 10f
+            letterSpacing = 0.1f
             setTextColor(cyan)
-            gravity = Gravity.CENTER
-            setPadding(dp(14), dp(10), dp(14), dp(10))
+            setPadding(dp(12), dp(8), dp(12), dp(8))
             background = rounded(panel, 18)
-            setOnClickListener { showApiDialog() }
         }
-        top.addView(apiButton)
+        top.addView(topStatus)
         root.addView(top)
 
-        val scroll = ScrollView(this)
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
         }
 
         val eyebrow = TextView(this).apply {
-            text = "PERSONAL AI • GEMINI LIVE"
+            text = "YOUR PERSONAL AI COMPANION"
             textSize = 10f
-            letterSpacing = 0.22f
+            letterSpacing = 0.2f
             setTextColor(cyan)
             gravity = Gravity.CENTER
         }
-        content.addView(eyebrow, marginParams(-1, dp(30), top = 30))
+        content.addView(eyebrow, marginParams(-1, dp(26), top = 12))
+
+        val avatarFrame = LinearLayout(this).apply {
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.rgb(8, 25, 48))
+                setStroke(dp(3), cyan)
+            }
+            elevation = dp(14).toFloat()
+            setPadding(dp(5), dp(5), dp(5), dp(5))
+        }
+        avatarFrame.addView(AvatarView(), LinearLayout.LayoutParams(dp(188), dp(188)))
+        content.addView(avatarFrame, LinearLayout.LayoutParams(dp(202), dp(202)).apply {
+            topMargin = dp(12)
+            bottomMargin = dp(18)
+        })
 
         val title = TextView(this).apply {
             text = "Hello, I'm JARVIS"
-            textSize = 28f
+            textSize = 27f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
             typeface = Typeface.create("sans-serif", Typeface.BOLD)
         }
         content.addView(title)
         val subtitle = TextView(this).apply {
-            text = "Your intelligent voice companion"
-            textSize = 14f
+            text = "I'm always ready to help you"
+            textSize = 13f
             setTextColor(muted)
             gravity = Gravity.CENTER
         }
-        content.addView(subtitle, marginParams(-1, dp(32), top = 8))
-
-        val orb = TextView(this).apply {
-            text = "J"
-            textSize = 62f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(8, 83, 130), Color.rgb(13, 35, 83), Color.rgb(95, 42, 130))).apply {
-                shape = GradientDrawable.OVAL
-                setStroke(dp(2), cyan)
-            }
-            elevation = dp(12).toFloat()
-        }
-        content.addView(orb, LinearLayout.LayoutParams(dp(204), dp(204)).apply {
-            topMargin = dp(18); bottomMargin = dp(20)
-        })
+        content.addView(subtitle, marginParams(-1, dp(24), top = 5))
 
         status = TextView(this).apply {
-            text = "READY • Gemini Live"
-            textSize = 12f
-            letterSpacing = 0.12f
+            text = "READY • GEMINI LIVE"
+            textSize = 11f
+            letterSpacing = 0.13f
             setTextColor(cyan)
             gravity = Gravity.CENTER
         }
-        content.addView(status, marginParams(-1, dp(34)))
+        content.addView(status, marginParams(-1, dp(30)))
 
         micButton = TextView(this).apply {
             text = "🎙"
-            textSize = 34f
+            textSize = 35f
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(0, 160, 210), Color.rgb(25, 75, 180))).apply {
+                intArrayOf(Color.rgb(0, 190, 225), Color.rgb(25, 75, 180))).apply {
                 shape = GradientDrawable.OVAL
-                setStroke(dp(2), Color.rgb(120, 235, 255))
+                setStroke(dp(3), Color.rgb(140, 245, 255))
             }
-            elevation = dp(8).toFloat()
+            elevation = dp(12).toFloat()
             setOnClickListener { toggleLive() }
         }
-        content.addView(micButton, LinearLayout.LayoutParams(dp(82), dp(82)).apply {
-            topMargin = dp(4); bottomMargin = dp(8)
+        content.addView(micButton, LinearLayout.LayoutParams(dp(88), dp(88)).apply {
+            topMargin = dp(4)
+            bottomMargin = dp(6)
         })
         val hint = TextView(this).apply {
-            text = "TAP TO START TALKING"
+            text = "TAP TO TALK WITH JARVIS"
             textSize = 10f
-            letterSpacing = 0.16f
+            letterSpacing = 0.14f
             setTextColor(muted)
             gravity = Gravity.CENTER
         }
-        content.addView(hint, marginParams(-1, dp(32)))
+        content.addView(hint, marginParams(-1, dp(28)))
 
         val conversationCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(panel, 20)
+            setPadding(dp(15), dp(12), dp(15), dp(12))
+            background = rounded(panel, 18)
         }
         val cardLabel = TextView(this).apply {
-            text = "LIVE CONVERSATION"
+            text = "✦  LIVE CONVERSATION"
             textSize = 10f
-            letterSpacing = 0.14f
+            letterSpacing = 0.12f
             setTextColor(cyan)
         }
         conversationCard.addView(cardLabel)
         transcript = TextView(this).apply {
-            text = "Your conversation will appear here.\n\nAdd your Gemini API key in Settings to begin."
-            textSize = 14f
+            text = "Your conversation will appear here. Add your Gemini API key in Settings to begin."
+            textSize = 13f
             setTextColor(Color.rgb(220, 232, 245))
-            setLineSpacing(dp(4).toFloat(), 1f)
+            setLineSpacing(dp(3).toFloat(), 1f)
         }
-        conversationCard.addView(transcript, marginParams(-1, -2, top = 10))
-        content.addView(conversationCard, marginParams(-1, -2, top = 12, bottom = 18))
+        conversationCard.addView(transcript, marginParams(-1, -2, top = 8))
+        content.addView(conversationCard, marginParams(-1, -2, top = 8, bottom = 12))
+
+        val scroll = ScrollView(this)
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
-        val footer = TextView(this).apply {
-            text = "POWERED BY GEMINI LIVE"
-            textSize = 9f
-            letterSpacing = 0.18f
-            setTextColor(Color.rgb(78, 111, 145))
+        val nav = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(0, dp(12), 0, dp(4))
+            background = rounded(panel, 22)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
         }
-        root.addView(footer)
+        fun navItem(icon: String, label: String, action: () -> Unit): LinearLayout {
+            return LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                setPadding(dp(8), dp(5), dp(8), dp(5))
+                val glyph = TextView(this@MainActivity).apply {
+                    text = icon
+                    textSize = 20f
+                    gravity = Gravity.CENTER
+                    setTextColor(cyan)
+                }
+                addView(glyph)
+                addView(TextView(this@MainActivity).apply {
+                    text = label
+                    textSize = 9f
+                    letterSpacing = 0.05f
+                    gravity = Gravity.CENTER
+                    setTextColor(Color.WHITE)
+                })
+                setOnClickListener { action() }
+            }
+        }
+        nav.addView(navItem("🎙", "MIC", { toggleLive() }), LinearLayout.LayoutParams(0, dp(54), 1f))
+        nav.addView(navItem("▤", "CHAT", {
+            scroll.post { scroll.smoothScrollTo(0, content.height) }
+            Toast.makeText(this, "Live conversation is shown above", Toast.LENGTH_SHORT).show()
+        }), LinearLayout.LayoutParams(0, dp(54), 1f))
+        nav.addView(navItem("⚙", "SETTINGS", { showApiDialog() }), LinearLayout.LayoutParams(0, dp(54), 1f))
+        root.addView(nav, LinearLayout.LayoutParams(-1, dp(64)))
         setContentView(root)
+    }
+
+    private inner class AvatarView : View(this@MainActivity) {
+        private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+        override fun onDraw(canvas: android.graphics.Canvas) {
+            super.onDraw(canvas)
+            val w = width.toFloat()
+            val h = height.toFloat()
+            val cx = w / 2f
+            val cy = h / 2f
+            p.shader = android.graphics.RadialGradient(cx, cy, w * 0.7f,
+                intArrayOf(Color.rgb(15, 88, 145), Color.rgb(8, 25, 55), bg), null,
+                android.graphics.Shader.TileMode.CLAMP)
+            canvas.drawCircle(cx, cy, w / 2f, p)
+            p.shader = null
+            p.color = Color.rgb(10, 15, 35)
+            canvas.drawOval(w*.15f,h*.08f,w*.85f,h*.98f,p)
+            p.color = Color.rgb(25, 72, 150)
+            canvas.drawOval(w*.18f,h*.04f,w*.82f,h*.86f,p)
+            p.color = Color.rgb(12, 23, 52)
+            canvas.drawOval(w*.28f,h*.18f,w*.72f,h*.78f,p)
+            p.color = Color.rgb(245, 190, 174)
+            canvas.drawOval(w*.30f,h*.23f,w*.70f,h*.72f,p)
+            p.color = Color.rgb(18, 31, 72)
+            canvas.drawOval(w*.25f,h*.13f,w*.75f,h*.39f,p)
+            canvas.drawOval(w*.18f,h*.22f,w*.36f,h*.76f,p)
+            canvas.drawOval(w*.64f,h*.22f,w*.82f,h*.76f,p)
+            p.color = Color.WHITE
+            canvas.drawOval(w*.39f,h*.43f,w*.46f,h*.47f,p)
+            canvas.drawOval(w*.54f,h*.43f,w*.61f,h*.47f,p)
+            p.color = Color.rgb(20, 35, 65)
+            canvas.drawCircle(w*.425f,h*.45f,w*.018f,p)
+            canvas.drawCircle(w*.575f,h*.45f,w*.018f,p)
+            p.color = Color.rgb(170, 55, 95)
+            p.style = android.graphics.Paint.Style.STROKE
+            p.strokeWidth = w*.018f
+            canvas.drawArc(w*.43f,h*.49f,w*.58f,h*.59f,15f,150f,false,p)
+            p.style = android.graphics.Paint.Style.FILL
+            p.color = cyan
+            p.style = android.graphics.Paint.Style.STROKE
+            p.strokeWidth = w*.035f
+            canvas.drawArc(w*.13f,h*.20f,w*.87f,h*.88f,190f,160f,false,p)
+            p.style = android.graphics.Paint.Style.FILL
+            p.color = Color.rgb(7, 18, 42)
+            canvas.drawRoundRect(w*.16f,h*.37f,w*.28f,h*.61f,w*.06f,w*.06f,p)
+            p.color = cyan
+            p.style = android.graphics.Paint.Style.STROKE
+            p.strokeWidth = w*.025f
+            canvas.drawCircle(w*.22f,h*.49f,w*.08f,p)
+            p.style = android.graphics.Paint.Style.FILL
+            p.color = Color.WHITE
+            p.textSize = w*.09f
+            p.typeface = Typeface.DEFAULT_BOLD
+            canvas.drawText("J",w*.195f,h*.52f,p)
+        }
     }
 
     private fun toggleLive() {
