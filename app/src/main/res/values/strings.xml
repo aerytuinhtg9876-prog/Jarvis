@@ -1,1 +1,2 @@
-<resources><string name="app_name">JARVIS AI</string></resources>
+<resources><string name="app_name">JARVIS AI</string>    <!-- Rebuild after JARVIS visual refresh -->
+</resources>
